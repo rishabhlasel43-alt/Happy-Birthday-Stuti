@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Stuti! 🎂❤️</title>
+<style>
+@import url('https://googleapis.com');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Poppins',sans-serif;background:radial-gradient(circle at top,#380942,#14031c 80%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;overflow-x:hidden;text-align:center;padding:20px;}
+.container{background:rgba(255,255,255,0.08);backdrop-filter:blur(18px);border:1px solid rgba(255,117,140,0.45);border-radius:28px;padding:26px 20px;max-width:430px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.75);position:relative;z-index:20;}
+.top-wish{border-bottom:1px dashed rgba(255,117,140,0.4);padding-bottom:14px;margin-bottom:16px;}
+.top-wish h1{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#ff758c;text-shadow:0 0 20px rgba(255,117,140,0.85);animation:glow 1.8s infinite alternate;}
+.top-wish p{font-size:0.88rem;color:#ffd6e0;margin:4px 0 0;}
+@keyframes glow{from{transform:scale(1);}to{transform:scale(1.04);}}
+h2{font-family:'Dancing Script',cursive;font-size:2.1rem;color:#ffb3c6;margin-bottom:8px;}
+p{font-size:0.93rem;color:#f3d9e5;margin-bottom:14px;line-height:1.55;}
+.step{display:none;animation:fadeIn 0.6s ease forwards;}
+.step.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.badge{display:inline-block;background:rgba(255,117,140,0.22);border:1px solid #ff758c;color:#ffb3c6;padding:4px 12px;border-radius:20px;font-size:0.75rem;margin-bottom:10px;}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.opt-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,117,140,0.4);color:#fff;padding:12px;border-radius:15px;font-size:0.95rem;cursor:pointer;transition:all 0.2s;}
+.opt-btn:hover{background:rgba(255,117,140,0.3);transform:scale(1.02);}
+.error-msg{color:#ffdd00;font-size:0.85rem;margin-top:10px;min-height:20px;}
+.cake-box{position:relative;margin:25px auto 18px;width:160px;height:120px;cursor:pointer;z-index:30;}
+.cake-base{position:absolute;bottom:0;width:160px;height:70px;background:#ff758c;border-radius:15px 15px 5px 5px;box-shadow:inset 0 -15px 0 #e63956;}
+.cake-icing{position:absolute;top:50px;width:160px;height:20px;background:#fff0f3;border-radius:15px 15px 10px 10px;}
+.candle{position:absolute;top:15px;left:73px;width:14px;height:38px;background:repeating-linear-gradient(45deg,#fff,#fff 5px,#ff4b7d 5px,#ff4b7d 10px);border-radius:4px;}
+.flame{position:absolute;top:-12px;left:72px;width:16px;height:24px;background:radial-gradient(circle,#fff 10%,#ffdd00 50%,#ff5500 90%);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;box-shadow:0 0 20px #ffaa00,0 0 40px #ff5500;animation:flicker 0.15s infinite alternate;}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg);}to{transform:scale(1.08) rotate(2deg);}}
+.polaroid{background:#fff;padding:10px 10px 22px 10px;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,0.6);margin:12px auto 18px;max-width:240px;transform:rotate(-2deg);}
+.polaroid img{width:100%;height:240px;object-fit:cover;border-radius:4px;display:block;transition:opacity 0.4s ease;}
+.polaroid-caption{font-family:'Dancing Script',cursive;color:#333;font-size:1.35rem;margin-top:8px;font-weight:bold;}
+.letter-box{background:rgba(0,0,0,0.3);padding:16px;border-radius:16px;border-left:4px solid #ff758c;text-align:left;font-size:0.9rem;min-height:150px;color:#fff5f7;line-height:1.65;}
+.signature{text-align:right;font-family:'Dancing Script',cursive;font-size:1.6rem;color:#ff8fa3;margin-top:12px;}
+.btn{background:linear-gradient(45deg,#ff4b7d,#ff758c);border:none;padding:11px 26px;color:white;font-size:0.95rem;font-weight:600;border-radius:30px;cursor:pointer;margin-top:16px;box-shadow:0 5px 18px rgba(255,75,125,0.5);}
+canvas{position:fixed;top:0;left:0;pointer-events:none;z-index:1;}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="container">
+
+<!-- HAR SCREEN PAR UPAR BIRTHDAY WISH DIKHEGA -->
+<div class="top-wish">
+<h1 id="main-wish">Happy Birthday, Stuti! 🎂</h1>
+<p>May all your dreams come true today & always ✨❤️</p>
+</div>
+
+<!-- PUZZLE 1 -->
+<div id="step1" class="step active">
+<div class="badge">Unlock Your Gift • Puzzle 1 of 2 🧩</div>
+<h2>Chhota Sa Surprise Lock! 🔐</h2>
+<p>Apna birthday gift kholne ke liye pehle is sawal ka jawab do:<br><b>"Ek dil ❤️ + Ek dil ❤️ = ?"</b></p>
+<div class="options">
+<button class="opt-btn" onclick="wrong1()">2 Alag Dil 💔</button>
+<button class="opt-btn" onclick="pass1()">1 Khoobsurat Jaan (Hum Dono) ❤️</button>
+<button class="opt-btn" onclick="wrong1()">Pata Nahi 🤔</button>
+</div>
+<div class="error-msg" id="err1"></div>
+</div>
+
+<!-- PUZZLE 2 -->
+<div id="step2" class="step">
+<div class="badge">Unlock Your Gift • Puzzle 2 of 2 💕</div>
+<h2>Aakhiri Sawal! ✨</h2>
+<p>Sach-sach batana...<br><b>"Rishab ki duniya ki sabse pyaari aur khubsurat ladki kaun hai?"</b></p>
+<div class="options">
+<button class="opt-btn" onclick="wrong2()">Koi Bollywood Actress 🎬</button>
+<button class="opt-btn" onclick="pass2()">Main Khud (Stuti) 👑❤️</button>
+<button class="opt-btn" onclick="wrong2()">Pados Wali Aunty 😂</button>
+</div>
+<div class="error-msg" id="err2"></div>
+</div>
+
+<!-- STEP 3: CAKE & CANDLE -->
+<div id="step3" class="step">
+<div class="badge">Gift Unlocked 🎉</div>
+<h2>Make a Wish, Stuti! 🎂</h2>
+<p>Aankhein band karo, ek pyaari si wish maango, aur <b>Candle par tap karke</b> usse bujhao! 🕯️</p>
+<div class="cake-box" onclick="blowCandle()">
+<div class="flame" id="flame"></div>
+<div class="candle"></div>
+<div class="cake-icing"></div>
+<div class="cake-base"></div>
+</div>
+<p style="font-size:0.8rem;color:#ffb3c6;">(Cake ya Candle par tap karo)</p>
+</div>
+
+<!-- STEP 4: FINAL SURPRISE -->
+<div id="step4" class="step">
+<div class="polaroid">
+<img id="slideImg" src="photo1.jpeg" alt="Stuti">
+<div class="polaroid-caption">Happy Birthday Stuti ❤️</div>
+</div>
+<div class="letter-box" id="typewriter"></div>
+<div class="signature">Forever Yours, Rishab ❤️</div>
+<button class="btn" onclick="startHearts()">Send More Love 💕</button>
+</div>
+
+</div>
+<script>
+const gfName = "Stuti";
+const photos = ["photo1.jpeg", "photo2.jpeg", "photo3.jpeg", "photo4.jpeg"];
+let currentPhoto = 0;
+
+function wrong1() {
+  document.getElementById("err1").innerText = "Arre nahi Stuti! Phir se try karo 😜❤️";
+}
+function pass1() {
+  document.getElementById("step1").classList.remove("active");
+  document.getElementById("step2").classList.add("active");
+}
+function wrong2() {
+  document.getElementById("err2").innerText = "Galat jawab! Sirf tum hi ho Stuti, dobara chuno 😘✨";
+}
+function pass2() {
+  document.getElementById("step2").classList.remove("active");
+  document.getElementById("step3").classList.add("active");
+}
+
+function startSlideshow() {
+  setInterval(function() {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+    const img = document.getElementById("slideImg");
+    img.style.opacity = 0;
+    setTimeout(function() {
+      img.src = photos[currentPhoto];
+      img.style.opacity = 1;
+    }, 300);
+  }, 2500);
+}
+
+const birthdayMessage = "Happy Birthday " + gfName + "! ❤️\n\n\"Teri muskurahat se hi meri har subah roshan hoti hai,\nTu saath ho toh har mushkil aasaan hoti hai...\"\n\nAaj ka din meri zindagi ka sabse khoobsurat din hai, kyunki aaj tum is duniya mein aayi thi. Tumhara saath mere liye kisi dua se kam nahi hai. Hamesha aise hi muskurati rehna, main har kadam par tumhare saath hoon. I Love You So Much Stuti! 🎂✨";
+
+function blowCandle() {
+  document.getElementById("flame").style.display = "none";
+  startHearts();
+  setTimeout(function() {
+    document.getElementById("step3").classList.remove("active");
+    document.getElementById("step4").classList.add("active");
+    typeWriterEffect();
+    startSlideshow();
+  }, 600);
+}
+
+let i = 0;
+function typeWriterEffect() {
+  const box = document.getElementById("typewriter");
+  if (i < birthdayMessage.length) {
+    const ch = birthdayMessage.charAt(i);
+    box.innerHTML += (ch === "\n") ? "<br>" : ch;
+    i++;
+    setTimeout(typeWriterEffect, 40);
+  }
+}
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = new Array();
+let animRunning = false;
+
+function startHearts() {
+  particles = new Array();
+  const symbols = ["❤️", "💖", "✨", "💕", "🌹"];
+  for (let j = 0; j < 65; j++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 16 + 14,
+      speed: Math.random() * 2.5 + 1.5,
+      symbol: symbols[Math.floor(Math.random() * symbols.length)],
+      sway: Math.random() * 2 - 1
+    });
+  }
+  if (!animRunning) {
+    animRunning = true;
+    animateParticles();
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let k = 0; k < particles.length; k++) {
+    let p = particles[k];
+    ctx.font = p.size + "px Arial";
+    ctx.fillText(p.symbol, p.x, p.y);
+    p.y += p.speed;
+    p.x += Math.sin(p.y * 0.02) * p.sway;
+    if (p.y > canvas.height) p.y = -20;
+  }
+  requestAnimationFrame(animateParticles);
+}
+
+startHearts();
+</script>
+</body>
+</html>
